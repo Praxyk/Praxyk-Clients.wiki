@@ -28,8 +28,40 @@ cd libs/python
 ./install
 ```
 
+### Examples
+
+##### Logging In
+You can log-in with the Praxyk API using either of the commands below.
+```python
+import praxyk
+
+# if you don't have an auth token already
+prax = praxyk.Praxyk(email='user@praxyk.com', password='tie_my_shoes')
+
+# if you do have an auth token
+prax = praxyk.Praxyk(auth_token='2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=')
+
+print str(prax)
+
+>> '{
+      "auth_token": "2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=",
+      "caller": {
+              "transactions_url": "http://api.praxyk.com/v1/transactions/?user_id=20",
+              "user_id": "20",
+              "name": "Bobby Shaftoe",
+              "created_at": "2015-10-22T19:52:25",
+              "uri": "http://api.praxyk.com/v1/users/20",
+              "active": true,
+              "email": "user@praxyk.com"
+       }
+}'
+
+```
 
 
-### Documenation
+
+
+
+### Documentation
 
 Below is the complete documentation for all of the classes in this library. The classes and functions contained below will follow the general design and structure of the API as defined in our API documentation, i.e. `User.get(user_id=4)` performs a request to `api.praxyk.com/users/4`.
