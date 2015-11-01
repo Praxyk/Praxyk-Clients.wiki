@@ -103,8 +103,12 @@ import praxyk
 # if you don't have an auth token already
 prax = praxyk.Praxyk(email='user@praxyk.com', password='tie_my_shoes')
 
-tran = prax.transaction(trans_id=45) # me is loaded with user_id and auth_token, but otherwise is empty
-tran.get()                           # performs a call to `GET /transactions/45`
+# sets up the request with the auth token and transaction id
+tran = praxyk.user().transaction(trans_id=45)
+                                  
+# performs a call to `GET /transactions/45`, fill the Transaction object with
+# transaction info
+tran.get()
 
 print str(tran)
 ```
