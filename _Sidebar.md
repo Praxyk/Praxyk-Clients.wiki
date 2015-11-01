@@ -1,4 +1,4 @@
-[Praxyk Clients Home](https://github.com/jhallard/Praxyk-Clients/wiki/Praxyk-Clients)
+[Praxyk Clients Home](https://github.com/jhallard/Praxyk-Clients/wiki/Home)
 
  * [Command-Line Utility](https://github.com/jhallard/Praxyk-Clients/wiki/)
  * [Python Bindings](https://github.com/jhallard/Praxyk-Clients/wiki/Python-Bindings)
