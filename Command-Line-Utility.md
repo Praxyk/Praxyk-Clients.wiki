@@ -1,4 +1,7 @@
-#praxyk_client documentation v0.1
+# Praxyk Client Utilty
+ * version - `0.1`
+ * Operating Systems - Linux, OSX, Windows
+ * Python - 2.7
 
 ###This is the script that will wrap our python bindings like the devops_client.py script.
 It is run by typing 'praxyk_client' from the command line
