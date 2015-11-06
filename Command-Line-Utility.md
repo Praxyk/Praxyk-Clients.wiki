@@ -3,7 +3,9 @@
  * Operating Systems - Linux, OSX, Windows
  * Python - 2.7
 
-###This is the script that will wrap our python bindings like the devops_client.py script.
+### Overview
+This script is an terminal-based utility for quickly and easily accessing the Praxyk API.
+
 It is run by typing 'praxyk_client' from the command line
 
 Users will be prompted with a similar interface to our devops client script
