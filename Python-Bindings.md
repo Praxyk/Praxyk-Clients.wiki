@@ -4,6 +4,8 @@ Praxyk Python Library
 ### Overview
 To simplify interaction with the Praxyk API, we have written a python library that wraps around it and is free to use. This library allows one to log into their Praxyk account and perform any actions that they would otherwise be able to perform through either our website or raw call to our API. This document outlines the requirements for installing the python bindings, provides documentation for the various components of the library, and ends with some examples of how to use everything.
 
+___
+___
 
 ### Install
 
@@ -28,9 +30,14 @@ cd libs/python
 ./install
 ```
 
+___
+___
+
 ### Examples
 
 Note that all all objects have associated with them a `caller` dictionary. This dictionary corresponds to the information for the account that owns the authorization-token that is making the calls. When a class is printed (i.e. `print str(praxyk.User)`), this `caller` dictionary will always be printed, but for the sake of brevity, it will only be shown once below and then it's presence in the returns will be implied. 
+
+___
 
 ##### Logging In
 You can log-in with the Praxyk API using either of the commands below.
@@ -63,6 +70,7 @@ print str(prax)
 }
 ```
 
+___
 
 #### Getting Your User-Info
 You can get information on your account by using the `Praxyk.user()` function. It will return a `praxyk.User` object that contains the auth info you entered upon construction of the `Praxyk` object.
@@ -93,6 +101,7 @@ print str(me)
 }
 ```
 
+___
 
 #### Getting Info on a Single Transaction
 You can also get information on a specific transaction right through the `Praxyk` object you've constructed.
@@ -135,6 +144,7 @@ print str(tran)
 }
 ```
 
+___
 
 #### Getting Bulk-Transaction Info
 You can query your account for bulk, paginated transaction information. All paginated routes include the following functions 
@@ -208,6 +218,8 @@ pprint.pprint([t.to_dict() for t in trs.transactions])
 ```
 
 
+___
+___
 
 
 
