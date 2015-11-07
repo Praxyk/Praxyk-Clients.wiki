@@ -92,24 +92,24 @@ print str(me)
 **Output**
 
 ```sh
->>> "caller": {
-          "transactions_url": "http://api.praxyk.com/v1/transactions/?user_id=20",
-          "user_id": "20",
-          "name": "Bobby Shaftoe",
-          "created_at": "2015-10-22T19:52:25",
-          "uri": "http://api.praxyk.com/v1/users/20",
-          "active": true,
-          "email": "user@praxyk.com"
-     }
+>>> {
+   "active": true,
+   "created_at": "2015-10-22T19:52:25",
+   "email": "user@praxyk.com"
+   "name": "Bobby Shaftoe",
+   "transactions_url": "http://api.praxyk.com/v1/transactions/?user_id=20",
+   "uri": "http://api.praxyk.com/v1/users/20",
+   "user_id": "20"
+}
 
 >>> {
-  "user_id": "20",
-  "name": "Bobby Shaftoe",
   "active": true,
   "auth_token": "2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=",
   "created_at": "2015-10-22T19:52:25",
+  "caller": {"..." : "..."},
   "email": "user@praxyk.com",
-  "caller": {"..." : "..."}
+  "name": "Bobby Shaftoe",
+  "user_id": "20",
 }
 ```
 
