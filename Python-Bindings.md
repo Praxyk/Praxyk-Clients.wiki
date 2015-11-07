@@ -39,7 +39,7 @@ Note that all all objects have associated with them a `caller` dictionary. This 
 
 ___
 
-##### Logging In
+### Logging In
 You can log-in with the Praxyk API using either of the commands below.
 ```python
 import praxyk
