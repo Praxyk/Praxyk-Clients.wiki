@@ -94,7 +94,7 @@ print str(me)
 ```
 
 
-#### Getting Info on a Transaction
+#### Getting Info on a Single Transaction
 You can also get information on a specific transaction right through the `Praxyk` object you've constructed.
  
 ```python
@@ -134,6 +134,79 @@ print str(tran)
   "caller": {"..." : ".."}
 }
 ```
+
+
+#### Getting Bulk-Transaction Info
+You can query your account for bulk, paginated transaction information. All paginated routes include the following functions 
+ * `next_page()`
+ * `prev_page()`
+ * `first_page()`
+ * `last_page()`
+
+To move about the pages of the resource you are requesting. Examples of getting bulk transaction info this way is shown below.
+ 
+```python
+import praxyk
+
+# if you don't have an auth token already
+prax = praxyk.Praxyk(email='user@praxyk.com', password='tie_my_shoes')
+
+# sets up the request with the auth token and transaction id
+trs = praxyk.user().transactions(page_size=2)
+                                  
+# performs a call to `GET /transactions/?user_id=$user_id&page_size=2&page=1`
+trs.get()
+
+print len(trs.transactions) #prints 2
+
+print len(trs.page) # prints 1
+
+pprint.pprint([t.to_dict() for t in trs.transactions])
+```
+
+**Output**
+
+```sh
+>> 2
+>> 1
+>> [
+  {
+    'auth_token': "2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=",
+    'caller': {"...":"..."},
+    'command_url': u'/v1/pod/ocr/',
+    'created_at': u'2015-10-23T18:34:55',
+    'finished_at': None,
+    'model': u'ocr',
+    'name': None,
+    'service': u'pod',
+    'size_total_KB': 0.0,
+    'status': u'failed',
+    'trans_id': u'5',
+    'uploads_failed': 2,
+    'uploads_success': 0,
+    'uploads_total': 2,
+    'user_id': 20
+},
+ {
+    'auth_token': '2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=',
+    'caller': {"..." : "..."},
+    'command_url': u'/v1/pod/ocr/',
+    'created_at': u'2015-10-23T18:38:57',
+    'finished_at': None,
+    'model': u'ocr',
+    'name': None,
+    'service': u'pod',
+    'size_total_KB': 68.037,
+    'status': u'active',
+    'trans_id': u'8',
+    'uploads_failed': 0,
+    'uploads_success': 1,
+    'uploads_total': 1,
+    'user_id': 20
+}
+
+```
+
 
 
 
