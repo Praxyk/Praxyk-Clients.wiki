@@ -191,8 +191,7 @@ pprint.pprint([t.to_dict() for t in trs.transactions])
 ```sh
 >> 2
 >> 1
->> [
-  {
+>> [ {
     'auth_token': "2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=",
     'caller': {"...":"..."},
     'command_url': u'/v1/pod/ocr/',
@@ -225,7 +224,8 @@ pprint.pprint([t.to_dict() for t in trs.transactions])
     'uploads_success': 1,
     'uploads_total': 1,
     'user_id': 20
-}
+  }
+]
 
 ```
 
