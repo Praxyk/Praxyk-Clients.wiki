@@ -56,7 +56,7 @@ print str(prax)
 **Output**
 
 ```sh
-{
+>>> {
     "auth_token": "2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=",
     "caller": {
           "transactions_url": "http://api.praxyk.com/v1/transactions/?user_id=20",
@@ -73,13 +73,15 @@ print str(prax)
 ___
 
 #### Getting Your User-Info
-You can get information on your account by using the `Praxyk.user()` function. It will return a `praxyk.User` object that contains the auth info you entered upon construction of the `Praxyk` object.
+You can get information on your account in two ways. The first is just by checking the `caller` field of a `Praxyk` object after logging in. This will contain the info associated with the user who logged in. You can also do this by using the `Praxyk.user()` function. This will return a `praxyk.User` object that contains the auth info you entered upon construction of the `Praxyk` object.
  
 ```python
 import praxyk
 
 # if you don't have an auth token already
 prax = praxyk.Praxyk(email='user@praxyk.com', password='tie_my_shoes')
+
+print str(prax.caller) # print the account associated with the auth info
 
 me = prax.user() # me is loaded with user_id and auth_token, but otherwise is empty
 me.get()         # performs a call to `GET /users/{user_id}`
@@ -90,7 +92,17 @@ print str(me)
 **Output**
 
 ```sh
-{
+>>> "caller": {
+          "transactions_url": "http://api.praxyk.com/v1/transactions/?user_id=20",
+          "user_id": "20",
+          "name": "Bobby Shaftoe",
+          "created_at": "2015-10-22T19:52:25",
+          "uri": "http://api.praxyk.com/v1/users/20",
+          "active": true,
+          "email": "user@praxyk.com"
+     }
+
+>>> {
   "user_id": "20",
   "name": "Bobby Shaftoe",
   "active": true,
@@ -125,7 +137,7 @@ print str(tran)
 **Output**
 
 ```sh
-{ 
+>>> { 
   "status": "active",
   "size_total_KB": 39.106,
   "uploads_total": 2,
