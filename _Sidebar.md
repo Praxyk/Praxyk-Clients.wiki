@@ -18,5 +18,3 @@ ___
 ___
 
 [C++ Bindings](https://github.com/jhallard/Praxyk-Clients/wiki/C++-Bindings)
-
-___
