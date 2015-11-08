@@ -1,8 +1,10 @@
 Praxyk Python Library Examples
 ======================
 
+This document contains examples of how to use the various classes included in this library, and will show you how we intended the library to be used. At a high-level, this library tries to emulate the in syntax. This is accomplished by designing the classes around the individual routes of the API, so to perform a request to `GET /transactions/22`, one would call `praxyk.Praxyk(auth_token='XXX').transaction(trans_id=22).get()`. However, instead of dealing with raw-json that is returned from API requests, you are returned classes that represent that same data in a more convenient form. For example, the above call to `transactions().get()` returns a `praxyk.Transaction` object that represent a single transaction. 
+___
 
-Note that all all objects have associated with them a `caller` dictionary. This dictionary corresponds to the information for the account that owns the authorization-token that is making the calls. When a class is printed (i.e. `print str(praxyk.User)`), this `caller` dictionary will always be printed, but for the sake of brevity, it will only be shown once below and then it's presence in the returns will be implied. 
+**Note** - Note that all all objects have associated with them a `caller` dictionary. This dictionary corresponds to the information for the account that owns the authorization-token that is making the calls. When a class is printed (i.e. `print str(praxyk.User)`), this `caller` dictionary will always be printed, but for the sake of brevity, it will only be shown once below and then it's presence in the returns will be implied. 
 
 ___
 
@@ -48,12 +50,11 @@ import praxyk
 # if you don't have an auth token already
 prax = praxyk.Praxyk(email='user@praxyk.com', password='tie_my_shoes')
 
-print str(prax.caller) # print the account associated with the auth info
+print prax.caller # print the account associated with the auth info
 
-me = prax.user() # me is loaded with user_id and auth_token, but otherwise is empty
-me.get()         # performs a call to `GET /users/{user_id}`
+me = prax.user().get() # performs a call to `GET /users/{user_id}`
 
-print str(me)
+print me.to_dict()
 ```
 
 **Output**
