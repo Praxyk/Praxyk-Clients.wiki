@@ -29,7 +29,7 @@ print str(prax)
     "auth_token": "2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=",
     "caller": {
           "transactions_url": "http://api.praxyk.com/v1/transactions/?user_id=20",
-          "user_id": "20",
+          "user_id": 20,
           "name": "Bobby Shaftoe",
           "created_at": "2015-10-22T19:52:25",
           "uri": "http://api.praxyk.com/v1/users/20",
@@ -67,7 +67,7 @@ print me.to_dict()
    "name": "Bobby Shaftoe",
    "transactions_url": "http://api.praxyk.com/v1/transactions/?user_id=20",
    "uri": "http://api.praxyk.com/v1/users/20",
-   "user_id": "20"
+   "user_id": 20
 }
 
 >>> {
@@ -77,7 +77,7 @@ print me.to_dict()
   "caller": {"..." : "..."},
   "email": "user@praxyk.com",
   "name": "Bobby Shaftoe",
-  "user_id": "20",
+  "user_id": 20,
 }
 ```
 
