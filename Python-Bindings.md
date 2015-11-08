@@ -272,6 +272,97 @@ pprint.pprint([t.to_dict() for t in trs.transactions])
 
 ```
 
+___
+
+___
+
+#### Getting The Results of a Transaction
+the easiest way to get the results of a transaction is to call the `results()` function of a `praxyk.Transaction` object.
+ 
+```python
+import praxyk
+
+# if you don't have an auth token already
+prax = praxyk.Praxyk(email='user@praxyk.com', password='tie_my_shoes')
+
+# sets up the request with the auth token and transaction id
+tran = praxyk.user().transaction(trans_id=45)
+                                  
+# performs a call to `GET /transactions/45`, fill the Transaction object with
+# transaction info
+tran.get()
+
+# calls `GET /results/:transaction_id?page_size=2&page=1
+results = tran.results().get()
+
+pprint.pprint(results.to_dict())
+
+for res in result.results :
+  pprint.pprint(res.to_dict())
+```
+
+**Output**
+
+```sh
+>>> {'auth_token': u'2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=',
+ 'caller': {"..." : "..."},
+ 'first_page': 1,
+ 'last_page': 1,
+ 'next_page': None,
+ 'page': 1,
+ 'page_size': None,
+ 'pagination': None,
+ 'prev_page': None,
+ 'results': [<result.Result object at 0x7f2e5ea4cf90>,
+             <result.Result object at 0x7f2e5ea8dc90>,
+             <result.Result object at 0x7f2e5ea8ddd0>],
+ 'trans_id': u'59'
+}
+
+>>> {
+ 'auth_token': u'2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=',
+ 'caller': {"..." : "..."},
+ 'created_at': u'2015-10-26 19:47:53',
+ 'finished_at': u'2015-10-26 19:47:54',
+ 'item_name': u'text14.jpg',
+ 'item_number': 1,
+ 'prediction': {u'result_string': u'1518 7 7% R\n5. Iwulus 15\xb0 ate 4\n1 1318225 4;,'},
+ 'size_KB': 232.125,
+ 'status': u'finished',
+ 'trans_id': None,
+ 'user_id': None
+}
+{
+ 'auth_token': u'2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=',
+ 'caller': {"..." : "..."},
+ 'created_at': u'2015-10-26 19:47:53',
+ 'finished_at': u'2015-10-26 19:47:54',
+ 'item_name': u'text13.jpg',
+ 'item_number': 2,
+ 'prediction': {u'result_string': u"' _  '\n.  3\u2019.Y%c': \xabU \u201c \u2018\u2018--'\n.' l \u2018 - (K9 \u2018I . ~"},
+ 'size_KB': 132.363,
+ 'status': u'finished',
+ 'trans_id': None,
+ 'user_id': None
+}
+{
+ 'auth_token':  u'2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=',
+ 'caller': {"..." : "..."},
+ 'created_at': u'2015-10-26 19:47:53',
+ 'finished_at': u'2015-10-26 19:47:54',
+ 'item_name': u'text10.jpg',
+ 'item_number': 3,
+ 'prediction': {u'result_string': u'ABCDE FGHI\nZTKLNN OPQR\nSTUVVJXYZ'},
+ 'size_KB': 25.639,
+ 'status': u'finished',
+ 'trans_id': None,
+ 'user_id': None}
+
+
+```
+
+___
+
 
 ___
 ___
