@@ -1,39 +1,6 @@
-Praxyk Python Library
+Praxyk Python Library Examples
 ======================
 
-### Overview
-To simplify interaction with the Praxyk API, we have written a python library that wraps around it and is free to use. This library allows one to log into their Praxyk account and perform any actions that they would otherwise be able to perform through either our website or raw call to our API. This document outlines the requirements for installing the python bindings, provides documentation for the various components of the library, and ends with some examples of how to use everything.
-
-___
-___
-
-### Install
-
-To get the latest stable version of the client libraries, use the following commands.
-
-```sh
-git clone http://github.com/jhallard/praxyk-clients.git
-cd praxyk-clients
-```
-
-To install all of the libraries and client scripts, simply run
-
-```sh
-./configure
-./install
-```
-
-If you only want to install the python library
-
-```sh
-cd libs/python
-./install
-```
-
-___
-___
-
-### Examples
 
 Note that all all objects have associated with them a `caller` dictionary. This dictionary corresponds to the information for the account that owns the authorization-token that is making the calls. When a class is printed (i.e. `print str(praxyk.User)`), this `caller` dictionary will always be printed, but for the sake of brevity, it will only be shown once below and then it's presence in the returns will be implied. 
 
@@ -364,42 +331,3 @@ for res in result.results :
 ```
 
 ___
-
-
-___
-___
-
-
-
-
-### Documentation
-
-Below is the complete documentation for all of the classes in this library. The classes and functions contained below will follow the general design and structure of the API as defined in our API documentation, i.e. `User.get(user_id=4)` performs a request to `api.praxyk.com/users/4`.
-
-
-### PraxykBase
-
-
-#### Praxyk
-
-
-#### User
-
-
-#### Transaction
-
-
-#### Transactions
-
-
-#### Result
-
-
-#### Results
-
-
-#### POD
-
-#### POD_OCR
-
-#### POD_Bayes_Spam
