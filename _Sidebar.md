@@ -2,7 +2,8 @@
 
 [Command-Line Utility](https://github.com/Praxyk/Praxyk-Clients/wiki/Command-Line-Utility)
 
-Praxyk Python Library
+
+[Praxyk Python Library](https://github.com/jhallard/Praxyk-Clients/wiki/Python-Bindings-Overview)
  * [Overview](https://github.com/jhallard/Praxyk-Clients/wiki/Python-Bindings-Overview)
  * [Examples](https://github.com/jhallard/Praxyk-Clients/wiki/Python-Bindings-Examples)
  * [Full Documentation](https://github.com/jhallard/Praxyk-Clients/wiki/Python-Bindings-Documentation)
