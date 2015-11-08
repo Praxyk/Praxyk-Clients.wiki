@@ -3,7 +3,7 @@ Praxyk Python Library Examples
 
 This document contains examples of how to use the various classes included in this library, and will show you how we intended the library to be used.
 
- At a high-level, this library tries to emulate the structure of the Praxyk API in a simple python class hierarchy. This is accomplished by designing the classes around the individual routes of the API, which is best shown via a generic example.
+ At a high-level, this library tries to emulate the structure of the Praxyk API in a simple python class hierarchy. This is accomplished by designing the classes around the individual routes of the API, which is best shown via an example.
 
 This generic HTTP request
 ```sh
