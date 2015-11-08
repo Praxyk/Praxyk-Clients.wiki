@@ -3,7 +3,18 @@ Praxyk Python Library Examples
 
 This document contains examples of how to use the various classes included in this library, and will show you how we intended the library to be used.
 
- At a high-level, this library tries to emulate the API in syntax. This is accomplished by designing the classes around the individual routes of the API, so to perform a request to `GET /transactions/22`, one would call `praxyk.Praxyk(auth_token='XXX').transaction(trans_id=22).get()`. However, instead of dealing with raw-json that is returned from API requests, you are returned classes that represent that same data in a more convenient form. For example, the above call to `transactions().get()` returns a `praxyk.Transaction` object that represent a single transaction. 
+ At a high-level, this library tries to emulate the API-structure in a simple python class hierarchy. This is accomplished by designing the classes around the individual routes of the API, which is best shown via an example.
+
+This generic HTTP request
+```sh
+GET /top_route/sub_route/id?val1=key1&val2=key2
+```
+
+Looks like this in our library
+```python
+top_route.sub_route(id).get(val1=key1, val2=key)
+```
+ Likewise, instead of dealing with raw-json that is returned from API requests, you are returned classes that represent that same data in a more convenient form. For example, the above call to `top_route.sub_route(id).get(val1=key1, val2=key)` would return a `SubRoute` object with resource ID equal to `id`.
 ___
 
 **Note** - Note that all all objects have associated with them a `caller` dictionary. This dictionary corresponds to the information for the account that owns the authorization-token that is making the calls. When a class is printed (i.e. `print str(praxyk.User)`), this `caller` dictionary will always be printed, but for the sake of brevity, it will only be shown once below and then it's presence in the returns will be implied. 
