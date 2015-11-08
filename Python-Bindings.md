@@ -169,8 +169,8 @@ To move about the pages of the resource you are requesting. Examples of getting 
  
 ```python
 import praxyk
+import pprint
 
-# if you don't have an auth token already
 prax = praxyk.Praxyk(email='user@praxyk.com', password='tie_my_shoes')
 
 # sets up the request with the auth token and transaction id
@@ -184,6 +184,12 @@ print len(trs.transactions) #prints 2
 print len(trs.page) # prints 1
 
 pprint.pprint([t.to_dict() for t in trs.transactions])
+
+trs.next_page()
+
+pprint.pprint([t.to_dict() for t in trs.transactions])
+
+
 ```
 
 **Output**
@@ -196,13 +202,49 @@ pprint.pprint([t.to_dict() for t in trs.transactions])
     'caller': {"...":"..."},
     'command_url': u'/v1/pod/ocr/',
     'created_at': u'2015-10-23T18:34:55',
+    'finished_at': u'2015-10-23T18:34:59',
+    'model': u'ocr',
+    'name': 'September Sign-in Sheets',
+    'service': u'pod',
+    'size_total_KB': 26.09KB,
+    'status': u'finished',
+    'trans_id': u'5',
+    'uploads_failed': 1,
+    'uploads_success': 0,
+    'uploads_total': 1,
+    'user_id': 20
+},
+ {
+    'auth_token': '2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=',
+    'caller': {"..." : "..."},
+    'command_url': u'/v1/pod/ocr/',
+    'created_at': u'2015-10-23T18:38:57',
+    'finished_at': u'2015-10-23T18:39:08',
+    'model': u'ocr',
+    'name': 'Service Agreements, Cambridge MA',
+    'service': u'pod',
+    'size_total_KB': 24.10,
+    'status': u'finished',
+    'trans_id': u'8',
+    'uploads_failed': 0,
+    'uploads_success': 14,
+    'uploads_total': 14,
+    'user_id': 20
+  }
+]
+
+>> [ {
+    'auth_token': "2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=",
+    'caller': {"...":"..."},
+    'command_url': u'/v1/pod/ocr/',
+    'created_at': u'2015-10-23T18:34:55',
     'finished_at': None,
     'model': u'ocr',
-    'name': None,
+    'name': 'Service Agreements, Cambridge MA',
     'service': u'pod',
     'size_total_KB': 0.0,
     'status': u'failed',
-    'trans_id': u'5',
+    'trans_id': u'12',
     'uploads_failed': 2,
     'uploads_success': 0,
     'uploads_total': 2,
@@ -215,17 +257,18 @@ pprint.pprint([t.to_dict() for t in trs.transactions])
     'created_at': u'2015-10-23T18:38:57',
     'finished_at': None,
     'model': u'ocr',
-    'name': None,
+    'name': 'Employee-Contracts-11-6',
     'service': u'pod',
-    'size_total_KB': 68.037,
+    'size_total_KB': 109.67,
     'status': u'active',
-    'trans_id': u'8',
+    'trans_id': u'13',
     'uploads_failed': 0,
-    'uploads_success': 1,
-    'uploads_total': 1,
+    'uploads_success': 3,
+    'uploads_total': 3,
     'user_id': 20
   }
 ]
+
 
 ```
 
