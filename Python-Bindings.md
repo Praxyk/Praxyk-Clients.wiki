@@ -304,7 +304,8 @@ for res in result.results :
 **Output**
 
 ```sh
->>> {'auth_token': u'2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=',
+>>> {
+ 'auth_token': u'2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=',
  'caller': {"..." : "..."},
  'first_page': 1,
  'last_page': 1,
@@ -356,7 +357,8 @@ for res in result.results :
  'size_KB': 25.639,
  'status': u'finished',
  'trans_id': None,
- 'user_id': None}
+ 'user_id': None
+}
 
 
 ```
