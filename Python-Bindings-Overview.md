@@ -35,9 +35,9 @@ ___
 
 ### Examples
 
-Examples of how to use this library can be found in the (Praxyk Python Library Examples)[https://github.com/Praxyk/Praxyk-Clients/wiki/Python-Bindings-Examples] wiki page.
+Examples of how to use this library can be found in the [Praxyk Python Library Examples](https://github.com/Praxyk/Praxyk-Clients/wiki/Python-Bindings-Examples) wiki page.
 
 
 ### Documentation
 
-Full documentation for this library can be found on the (Praxyk Python Library Documentation)[https://github.com/Praxyk/Praxyk-Clients/wiki/Python-Bindings-Documentation] wiki page.
+Full documentation for this library can be found on the [Praxyk Python Library Documentation](https://github.com/Praxyk/Praxyk-Clients/wiki/Python-Bindings-Documentation) wiki page.
