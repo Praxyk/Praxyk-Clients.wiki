@@ -64,7 +64,7 @@ print str(prax)
 **Output**
 
 ```sh
->>> {
+{
     "auth_token": "2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=",
     "caller": {
           "transactions_url": "http://api.praxyk.com/v1/transactions/?user_id=20",
@@ -99,7 +99,7 @@ print me.to_dict()
 **Output**
 
 ```sh
->>> {
+{
    "active": true,
    "created_at": "2015-10-22T19:52:25",
    "email": "user@praxyk.com"
@@ -109,7 +109,7 @@ print me.to_dict()
    "user_id": 20
 }
 
->>> {
+{
   "active": true,
   "auth_token": "2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=",
   "created_at": "2015-10-22T19:52:25",
@@ -144,7 +144,7 @@ print str(tran)
 **Output**
 
 ```sh
->>> { 
+{ 
   "status": "active",
   "size_total_KB": 39.106,
   "uploads_total": 2,
@@ -311,7 +311,7 @@ for res in result.results :
 **Output**
 
 ```sh
->>> {
+{
  'auth_token': u'2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=',
  'caller': {"..." : "..."},
  'first_page': 1,
@@ -327,7 +327,7 @@ for res in result.results :
  'trans_id': u'59'
 }
 
->>> {
+{
  'auth_token': u'2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=',
  'caller': {"..." : "..."},
  'created_at': u'2015-10-26 19:47:53',
