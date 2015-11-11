@@ -40,6 +40,8 @@ If the user has not been authorized by the API, all other actions besides login 
 
 ####Transaction(s)
 
+`apply coupon $coupon_code`: attempts to apply a Praxyk coupon using the given code to the user's account, output will display information about the coupon applied if it was a valid code.
+
 `begin transaction $service_name [$filename]...`: This command attempts to send a transaction
       request to the API, first checking that all given filenames exist (not that they are a valid
       format, as this is handled by the API) and then prints out the data about the transaction to the
