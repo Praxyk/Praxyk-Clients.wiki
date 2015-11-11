@@ -16,7 +16,7 @@ To install, simply clone the API branch of the praxyk project and run the client
 ```sh
 git clone -b api https://github.com/jhallard/praxyk
 cd praxyk/client
-./setup.py
+./build.sh
 ```
 
 This will walk your through the steps of installing the various command-line utilities and modules that you choose during the setup process.
