@@ -3,63 +3,61 @@
  * Operating Systems - Linux, OSX, Windows
  * Python - 2.7
 
-### Overview
+## Overview
 This script is an terminal-based utility for quickly and easily accessing the Praxyk API.
 
 It is run by typing 'praxyk_client' from the command line
 
-Users will be prompted with a similar interface to our devops client script
-  
--i.e. they can enter combinations of nouns and verbs such as "login", 
-    "get transactions" "get results", or "start transaction [filename]+", etc.
-  
--if the requested action is not supported a message will tell the user
-    and remind them that they can press help if so.
+Users will be prompted with an interactive prompt with a variety of command combinations detailed below.
+typing 'help' within the utility will also display a list of commands the user can use.
 
-###Command line arguments:
+####Command line arguments for praxyk_client:
 --root: checks for a valid root auth token in the config file, if none exists the
     script terminates with an error message
 
---debug: turns on debugging statements
+##Actions
 
---quiet: turns off default mode of printing lots of output to describe the results
-    of each command
+####Login
+`login [user=$user pass=$pass]`: log in to the praxyk api and store user auth token in ~/.praxyk_client/config
+  -If no username and password are provided, the user will be asked if they would like to use the values or enter their credentials.
+  -If the credentials provided (or loaded) are invalid, the user will be prompted 
 
-###Actions to be implemented (possible command name combinations in parenthesis):
+`register`: Prompts the user with the fields they need to enter to register with Praxyk. This is the same as if they had registered at <http://praxyk.com/> (first name, last name, email, password, accept terms of service).
+Upon successful registration and generation of confirmation email through the API the user will be prompted to check their email and confirm their account creation so they will have a valid authorization token.
 
--(login): log in to the praxyk api and store user auth token in ~/.praxyk_client/config
-        if it does not already exist
-  -also check if the user would like to load data from config on boot (could be optional)
-  -make sure auth is still valid, otherwise prompt user to log in again
+`exit`: exits the utility
 
--(logout/exit/quit): exits the utility
+####User Info
+If the user has not been authorized by the API, all other actions besides login and exit will produce a message prompting the user to log in.
 
--(display user): prints out information about the user who is currently logged 
+`display user [id=$user_id]`: Prints out information about the user who is currently logged in. If the optional 'id' argument is passed in, it will display information about that user, if you have root privileges. Otherwise (if the user id is not your own and you do not have root privileges) an error will be displayed.
 
--(register): post to the praxyk api after prompting the user for an email and password (with confirmation by entering it 
--upon successful registration and generation of confirmation email through the api the user will be prompted to check their email and confirm so their account will be "active"
+`change email`: This will prompt the user to enter and confirm their new account email, as well as confirming the account they are changing the email for.
 
--TRANSACTION(s):
+`change password`: This will prompt the user to enter and confirm their new password, as well as confirming the account they are changing the password for.
 
--(initiate/begin/start transaction $service_name [$filename]+): attempts to send a transaction
+`switch user`: This will log the current user out and prompt them to log back in with (potentially) new credentials.
+
+####Transaction(s)
+
+`begin transaction $service_name [$filename]...`: This command attempts to send a transaction
       request to the API, first checking that all given filenames exist (not that they are a valid
-      format, this is handled by the API) and then prints out the data about the transaction to the
+      format, as this is handled by the API) and then prints out the data about the transaction to the
       user who initiated it.
 
--(display transactions [$pagination_options]):
-      display information about the user's transaction history in a similar way to how they are displayed on the webpage
+`display transactions [$pagination_options]`: Displays information about the user's transaction history in a similar way to how they are displayed on the webpage, using the same pagination options as the API.
 
--possibly even have page advancement commands like 'next' and 'prev' that can be used after a 'get transactions' call, but after a non transaction call produce an error
+`$pagination_options = [first_page_num=#] [last_page_num=#] [page=#] [page_size=#]`
 
--(display transaction $transaction_id):
-      displays information about the given transaction to the user
+If no values are specified, the default values used by the API will be used.
 
--(cancel transaction $transaction_id):
-      cancels the transaction given by transaction id, and prints information about the query if applicable
+After the first 'page' of transactions has been printed out, the user will be prompted to go to the next page with `next`, or previous page with `prev`, or exit with `exit`.
 
--RESULTS:
+`display transaction $transaction_id`: Displays information about the given transaction to the user.
 
--(display result [$transaction_id]) displays a printout of the results of a transaction id,
-      produces errors if the transaction isn't complete or something.
+`cancel transaction $transaction_id`: Attempts to cancel the transaction with the id $transaction id, and prints information about the query to the user. The information display will contain statements such as: if the cancellation was successful or not, and various information similar to if the user had typed `display transaction $transaction_id` for that transaction.
 
--(display results [$pagination_options]) displays the paginated results for the user in a similar manner to the devops_client script
+####Results
+`display result [$transaction_id]`: displays a printout of the results (detailed by the API) of a transaction given by `$transaction_id`, and produces errors if the transaction isn't complete or something.
+
+`display results [$pagination_options]` displays the paginated results for the user using identical pagination options as `display transactions` above.
