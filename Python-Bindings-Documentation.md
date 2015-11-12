@@ -96,7 +96,7 @@ __
 
 **Description** - This function takes a dictionary returned from a `requests.{get|put|post|delete}()` call and checks it's return code and contents to make sure it did not fail.
 
-__
+___
 
 
 **Name** - `get`
@@ -116,7 +116,7 @@ __
 
 **Description** - This function lets the caller make a `GET` HTTP request with arbitrary data.
 
-__
+___
 
 
 **Name** - `post`
@@ -137,7 +137,7 @@ __
 
 **Description** - This function lets the caller make a `POST` HTTP request with arbitrary data.
 
-__
+___
 
 
 **Name** - `put`
@@ -158,7 +158,7 @@ __
 
 **Description** - This function lets the caller make a `PUT` HTTP request with arbitrary data.
 
-__
+___
 
 
 
@@ -180,7 +180,7 @@ __
 
 **Description** - This function lets the caller make a `DELETE` HTTP request with arbitrary data.
 
-__
+___
 
 
 #### Praxyk
