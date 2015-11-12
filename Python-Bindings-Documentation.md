@@ -6,16 +6,32 @@ Praxyk Python Library Documentation
 
 Below is the complete documentation for all of the classes in this library. In general, there exists a class for each top-level route in the API. So there is a `User` class for the `/users/` route, a `Transaction` class for the `/transactions/X` route, etc. All classes that make HTTP requests derive from the `PraxykBase` class. All classes that correspond to paginated routes (`/transactions/` and `/results/`) derive from the `Paginated` class which offers common pagination-related functionality.
 
+### Index
+Links to each of the classes documented are given below.
+
+ * [PraxykBase](#praxykbase)
+ * [Praxyk](#praxyk)
+ * [User](#user)
+ * [Transaction](#transaction)
+ * [Transactions](#transactions)
+ * [Result](#result)
+ * [Results](#results)
+ * [POD](#pod)
+ * [POD_OCR](#pod_ocr)
+ * [POD_Face_Detect](#pod_face_detect)
 
 ___
 ___
 
 ### PraxykBase
 
- * class - `praxyk.PraxykBase`
- * file - `praxyk/base.py`
- * description - This is the base class for all other classes in the Praxyk python library. It serves to hold data and functions that are common to all classes of the library. Examples of this are base url's for routing, pre-set http headers, and functions for return error checking. This class also contains a struct that stores the user's authorization info.
- * Notes - As this is this base class for all other classes that make requests, the functions and members shown below are available through all child members of this class.
+ **Class** - `praxyk.PraxykBase`
+
+ **File** - `praxyk/base.py`
+
+ **Description** - This is the base class for all other classes in the Praxyk python library. It serves to hold data and functions that are common to all classes of the library. Examples of this are base url's for routing, pre-set http headers, and functions for return error checking. This class also contains a struct that stores the user's authorization info.
+
+ **Notes** - As this is this base class for all other classes that make requests, the functions and members shown below are available through all child members of this class.
 
 #### Members
 
@@ -77,7 +93,7 @@ ___
 
 **Description** - Returns a dictionary container the key/val pairs from the url (ex `?key=val --> { key : val }`).
 
-__
+___
 
 
 **Name** - `check_return`
@@ -181,28 +197,30 @@ ___
 **Description** - This function lets the caller make a `DELETE` HTTP request with arbitrary data.
 
 ___
+___
+
+### Praxyk
 
 
-#### Praxyk
+### User
 
 
-#### User
+### Transaction
 
 
-#### Transaction
+### Transactions
 
 
-#### Transactions
+### Result
 
 
-#### Result
+### Results
 
 
-#### Results
+### POD
 
+### POD_OCR
 
-#### POD
+### POD_Face_Detect
 
-#### POD_OCR
-
-#### POD_Bayes_Spam
+### POD_Bayes_Spam
