@@ -4,15 +4,20 @@ Praxyk Python Library Documentation
 
 ### Documentation
 
-Below is the complete documentation for all of the classes in this library. The classes and functions contained below will follow the general design and structure of the API as defined in our API documentation, i.e. `User.get(user_id=4)` performs a request to `api.praxyk.com/users/4`.
+Below is the complete documentation for all of the classes in this library. In general, there exists a class for each top-level route in the API. So there is a `User` class for the `/users/` route, a `Transaction` class for the `/transactions/X` route, etc. All classes that make HTTP requests derive from the `PraxykBase` class. All classes that correspond to paginated routes (`/transactions/` and `/results/`) derive from the `Paginated` class which offers common pagination-related functionality.
 
+
+___
+___
 
 ### PraxykBase
 
+ * class - `praxyk.PraxykBase`
  * file - `praxyk/base.py`
  * description - This is the base class for all other classes in the Praxyk python library. It serves to hold data and functions that are common to all classes of the library. Examples of this are base url's for routing, pre-set http headers, and functions for return error checking. This class also contains a struct that stores the user's authorization info.
+ * Notes - As this is this base class for all other classes that make requests, the functions and members shown below are available through all child members of this class.
 
-##### Members
+#### Members
 
   Name        |      Type          |    Description
 ------------- | ------------------ | ---------------------
@@ -22,18 +27,161 @@ Below is the complete documentation for all of the classes in this library. The 
  local        |  boolean            | If true we look for and use an API server on localhost.
  port         |  integer            | localhost port to access (only used if `local` is set to `True`)
 
-##### Functions
+#### Functions
 
-  Name        |      Arguments          |  Returns           |   Description
-------------- | ----------------------- | ------------------ | -------------
-`to_json`     | None                    | String             | This function calls the internal `to_dict()` function and jsonifies the result.
-`to_dict`     | None                    | Dictionary    | Takes the important members of the class and returns them in a single dictionary.
-`get_params_from_url` | URL : string    | Dictionary     | Extracts the `?key=val` arguments from a URL string. 
-`check_return` | request : Dictionary   | Dictionary  | Takes a result returned from a `requests.{put|post|get|delete} request and validates the return code.
-`get`         | URL : string, Payload : Dictionary | Result : Dictionary | Performs an HTTP GET request at the given URL with the given payload.
-`post`         | URL : string, Payload : Dictionary | Result : Dictionary | Performs an HTTP POST request at the given URL with the given payload.
-`put`         | URL : string, Payload : Dictionary | Result : Dictionary | Performs an HTTP PUT request at the given URL with the given payload.
-`delete`         | URL : string, Payload : Dictionary | Result : Dictionary | Performs an HTTP DELETE request at the given URL with the given payload.
+___
+
+**Name** - `to_json()`
+
+**Arguments** - None
+
+**Returns**
+
+ Type         |  Description 
+---------- | --------------
+ String    |   Takes the dictionary returned from `self.to_dict()` and jsonifies it.
+
+**Description** - Use this function to get a dump of the important members of the class in a valid-json string format.
+
+___
+
+**Name** - `to_dict`
+
+**Arguments** - None
+
+**Returns**
+
+ Type      |  Description 
+---------- | --------------
+ String    |   Takes the dictionary returned from `self.to_dict()` and jsonifies it.
+
+
+**Description** - Returns a dictionary containing the `auth_token` and `caller` members of the class.
+
+___
+
+**Name** - `get_params_from_url`
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ url         | string     | no          | The URL to parse for data.
+
+
+**Returns** 
+
+ Type       |  Description 
+----------- | --------------
+ Dictionary | Returns a dictionary container the key/val pairs from the url.
+
+**Description** - Returns a dictionary container the key/val pairs from the url (ex `?key=val --> { key : val }`).
+
+__
+
+
+**Name** - `check_return`
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ r           | dictionary | no          | The dictionary returned from a `requests` call.
+
+**Returns** 
+
+ Type       |  Description 
+----------- | --------------
+ Dictionary | The same request passed in (or none if the request errored).
+
+**Description** - This function takes a dictionary returned from a `requests.{get|put|post|delete}()` call and checks it's return code and contents to make sure it did not fail.
+
+__
+
+
+**Name** - `get`
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ url         | string     | no          | The URL to make the `GET` request to.
+ payload     | dictionary | no          | The serializable data you wish to send as data with the request. 
+
+**Returns** 
+
+ Type       |  Description 
+----------- | --------------
+ Dictionary | The result of the request, already checked for a valid return code.
+
+**Description** - This function lets the caller make a `GET` HTTP request with arbitrary data.
+
+__
+
+
+**Name** - `post`
+
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ url         | string     | no          | The URL to make the `POST` request to.
+ payload     | dictionary | no          | The serializable data you wish to send as data with the request. 
+
+**Returns** 
+
+ Type       |  Description 
+----------- | --------------
+ Dictionary | The result of the request, already checked for a valid return code.
+
+**Description** - This function lets the caller make a `POST` HTTP request with arbitrary data.
+
+__
+
+
+**Name** - `put`
+
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ url         | string     | no          | The URL to make the `PUT` request to.
+ payload     | dictionary | no          | The serializable data you wish to send as data with the request. 
+
+**Returns** 
+
+ Type       |  Description 
+----------- | --------------
+ Dictionary | The result of the request, already checked for a valid return code.
+
+**Description** - This function lets the caller make a `PUT` HTTP request with arbitrary data.
+
+__
+
+
+
+**Name** - `delete`
+
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ url         | string     | no          | The URL to make the `DELETE` request to.
+ payload     | dictionary | no          | The serializable data you wish to send as data with the request. 
+
+**Returns** 
+
+ Type       |  Description 
+----------- | --------------
+ Dictionary | The result of the request, already checked for a valid return code.
+
+**Description** - This function lets the caller make a `DELETE` HTTP request with arbitrary data.
+
+__
+
 
 #### Praxyk
 
