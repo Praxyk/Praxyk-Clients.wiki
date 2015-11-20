@@ -256,6 +256,71 @@ ___
 ___
 
 
+
+**Name** - `user`
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ **kwargs    | dict       | yes         | Any other arguments taken by a `praxyk.User` constructor.
+
+**Returns** 
+
+ Type       |  Description 
+----------- | --------------
+ `praxyk.User`  | a `praxyk.User` object filled with the user's data.
+
+**Description** - This function allows a user to get data on themselves. See the `praxyk.User` class below for more information.
+
+___
+
+
+
+**Name** - `transaction`
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ trans_id    | int        | yes         | The ID of the transaction you wish to obtain.
+ **kwargs    | dict       | yes         | Any other arguments taken by a `praxyk.Transaction` constructor.
+
+`trans_id` is optional, but you will be left with an uninitialized `Transaction` object if it is not given.
+
+**Returns** 
+
+ Type       |  Description 
+----------- | --------------
+ `praxyk.Transaction`  | a `praxyk.Transaction` object, filled with request meta-data.
+
+**Description** - This function allows a user get a `Transaction` object that is already filled with the necessary data to make a request, like a user ID and authorization token. See the `praxyk.Transaction` class below for more details.
+
+___
+
+
+**Name** - `transactions`
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ trans_id    | int        | yes         | The ID of the transaction you wish to obtain.
+ **kwargs    | dict       | yes         | Any other arguments taken by a `praxyk.Transaction` constructor.
+
+`trans_id` is optional, but you will be left with an uninitialized `Transaction` object if it is not given.
+
+**Returns** 
+
+ Type       |  Description 
+----------- | --------------
+ `praxyk.Transaction`  | a `praxyk.Transaction` object, filled with request meta-data.
+
+**Description** - This function allows a user get a `Transaction` object that is already filled with the necessary data to make a request, like a user ID and authorization token. See the `praxyk.Transaction` class below for more details.
+
+___
+
+
 ### User
 
 
