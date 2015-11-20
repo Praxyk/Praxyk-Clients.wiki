@@ -371,3 +371,51 @@ for res in result.results :
 ```
 
 ___
+
+#### Making a POD-OCR Request
+All of the POD requests are done nearly the same way, you just have to specify which model you want to use upon creation of the pod child class.
+ 
+```python
+import praxyk
+
+# if you don't have an auth token already
+prax = praxyk.Praxyk(email='user@praxyk.com', password='tie_my_shoes')
+
+# set up the new transaction
+pod_ocr = pr.pod(service="ocr")
+
+# make the request to ocr service, get the transaction returned
+trans = pod_ocr.post(file_names=['~/test1.jpg', '~/test2.jpg', 'test3.jpg'])
+
+# have the transaction wait for finish/failed state, will check every interval seconds and
+# will wait for at most timeout seconds
+trans.spin(interval=2, timeout=180)
+
+pprint.pprint(trans)
+```
+
+**Output**
+
+```sh
+True
+
+{ 
+  "status": "active",
+  "size_total_KB": 48.106,
+  "uploads_total": 3,
+  "name": "my_service_12",
+  "service": "pod",
+  "finished_at": "2015-10-22T23:02:13",
+  "auth_token": "2Tdk45msSdkjgpw03sSdc0023Zdj320sXdfoijow34S32josjicwe=",
+  "uploads_failed": 0,
+  "command_url": "/v1/pod/ocr/",
+  "model": "ocr",
+  "user_id": 20,
+  "created_at": "2015-10-22T23:00:27",
+  "uploads_success": 3,
+  "trans_id": "46",
+  "caller": {"..." : ".."}
+}
+```
+
+___
