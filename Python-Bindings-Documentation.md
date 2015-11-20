@@ -201,6 +201,60 @@ ___
 
 ### Praxyk
 
+ **Class** - `praxyk.Praxyk`
+
+ **File** - `praxyk/praxyk.py`
+
+ **Description** - This class is the manager class for all other operations made through this library. The general use case is, make a `Praxyk` object while giving your auth info, which will sign you in with the Praxyk API. Then use your `Praxyk` object to make requests or construct other classes in the Praxyk library through. All classes constructed through a logged-in `Praxyk` object will inherit the stored user credentials.
+
+ **Notes** - This class provides factory functions for the various other classes in this library, it is suggested you use them instead of constructing the other objects yourself.
+
+#### Members
+
+Only what is inherited from `praxyk.PraxykBase`.
+
+#### Functions
+
+**Name** - `Praxyk` (constructor)
+
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ login       | boolean    | yes (default=True) | If true and an auth-token or email+password are provided, we will try to log you in.      
+ email       | string     | yes         | The email associated with your Praxyk account.
+ password    | string     | yes         | Your Praxyk account password.
+ 
+**Returns** 
+
+Nothing, can possibly throw exception if log-in call fails.
+
+**Description** - This constructor lets a user make a `Praxyk` object while simultaneously logging themselves in with the Praxyk API. 
+
+___
+
+
+**Name** - `login`
+
+**Arguments**
+
+  Name       | Type       |   Optional  |  Description 
+ ----------- | ---------- | ----------- | ---------------
+ auth_token  | string     | yes         | Your Praxyk authorization token.
+ email       | string     | yes         | The email associated with your Praxyk account.
+ password    | string     | yes         | Your Praxyk account password.
+
+**Returns** 
+
+ Type       |  Description 
+----------- | --------------
+ boolean    | True if log-in was successful.
+
+**Description** - This function allows a user to login using either an auth-token or email+password.
+
+___
+
 
 ### User
 
