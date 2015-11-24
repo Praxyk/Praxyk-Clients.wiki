@@ -49,6 +49,8 @@ ___
 
 **Name** - `to_json()`
 
+**Description** - Use this function to get a dump of the important members of the class in a valid-json string format.
+
 **Arguments** - None
 
 **Returns**
@@ -57,11 +59,11 @@ ___
 ---------- | --------------
  String    |   Takes the dictionary returned from `self.to_dict()` and jsonifies it.
 
-**Description** - Use this function to get a dump of the important members of the class in a valid-json string format.
-
 ___
 
 **Name** - `to_dict`
+
+**Description** - Returns a dictionary containing the `auth_token` and `caller` members of the class.
 
 **Arguments** - None
 
@@ -71,12 +73,11 @@ ___
 ---------- | --------------
  String    |   Takes the dictionary returned from `self.to_dict()` and jsonifies it.
 
-
-**Description** - Returns a dictionary containing the `auth_token` and `caller` members of the class.
-
 ___
 
 **Name** - `get_params_from_url`
+
+**Description** - Returns a dictionary container the key/val pairs from the url (ex `?key=val --> { key : val }`).
 
 **Arguments**
 
@@ -91,12 +92,14 @@ ___
 ----------- | --------------
  Dictionary | Returns a dictionary container the key/val pairs from the url.
 
-**Description** - Returns a dictionary container the key/val pairs from the url (ex `?key=val --> { key : val }`).
 
 ___
 
 
 **Name** - `check_return`
+
+
+**Description** - This function takes a dictionary returned from a `requests.{get|put|post|delete}()` call and checks it's return code and contents to make sure it did not fail.
 
 **Arguments**
 
@@ -110,12 +113,12 @@ ___
 ----------- | --------------
  Dictionary | The same request passed in (or none if the request errored).
 
-**Description** - This function takes a dictionary returned from a `requests.{get|put|post|delete}()` call and checks it's return code and contents to make sure it did not fail.
-
 ___
 
 
 **Name** - `get`
+
+**Description** - This function lets the caller make a `GET` HTTP request with arbitrary data.
 
 **Arguments**
 
@@ -130,12 +133,13 @@ ___
 ----------- | --------------
  Dictionary | The result of the request, already checked for a valid return code.
 
-**Description** - This function lets the caller make a `GET` HTTP request with arbitrary data.
-
 ___
 
 
 **Name** - `post`
+
+
+**Description** - This function lets the caller make a `POST` HTTP request with arbitrary data.
 
 
 **Arguments**
@@ -151,13 +155,12 @@ ___
 ----------- | --------------
  Dictionary | The result of the request, already checked for a valid return code.
 
-**Description** - This function lets the caller make a `POST` HTTP request with arbitrary data.
-
 ___
 
 
 **Name** - `put`
 
+**Description** - This function lets the caller make a `PUT` HTTP request with arbitrary data.
 
 **Arguments**
 
@@ -172,14 +175,13 @@ ___
 ----------- | --------------
  Dictionary | The result of the request, already checked for a valid return code.
 
-**Description** - This function lets the caller make a `PUT` HTTP request with arbitrary data.
-
 ___
 
 
 
 **Name** - `delete`
 
+**Description** - This function lets the caller make a `DELETE` HTTP request with arbitrary data.
 
 **Arguments**
 
@@ -193,8 +195,6 @@ ___
  Type       |  Description 
 ----------- | --------------
  Dictionary | The result of the request, already checked for a valid return code.
-
-**Description** - This function lets the caller make a `DELETE` HTTP request with arbitrary data.
 
 ___
 ___
@@ -217,6 +217,7 @@ Only what is inherited from `praxyk.PraxykBase`.
 
 **Name** - `Praxyk` (constructor)
 
+**Description** - This constructor lets a user make a `Praxyk` object while simultaneously logging themselves in with the Praxyk API. 
 
 **Arguments**
 
@@ -230,12 +231,13 @@ Only what is inherited from `praxyk.PraxykBase`.
 
 Nothing, can possibly throw exception if log-in call fails.
 
-**Description** - This constructor lets a user make a `Praxyk` object while simultaneously logging themselves in with the Praxyk API. 
 
 ___
 
 
 **Name** - `login`
+
+**Description** - This function allows a user to login using either an auth-token or email+password.
 
 **Arguments**
 
@@ -251,13 +253,12 @@ ___
 ----------- | --------------
  boolean    | True if log-in was successful.
 
-**Description** - This function allows a user to login using either an auth-token or email+password.
-
 ___
 
 
-
 **Name** - `user`
+
+**Description** - This function allows a user to get data on themselves. See the `praxyk.User` class below for more information.
 
 **Arguments**
 
@@ -271,7 +272,6 @@ ___
 ----------- | --------------
  `praxyk.User`  | a `praxyk.User` object filled with the user's data.
 
-**Description** - This function allows a user to get data on themselves. See the `praxyk.User` class below for more information.
 
 ___
 
@@ -279,6 +279,9 @@ ___
 
 **Name** - `transaction`
 
+
+**Description** - This function allows a user get a `Transaction` object that is already filled with the necessary data to make a request, like a user ID and authorization token. See the `praxyk.Transaction` class below for more details.
+
 **Arguments**
 
   Name       | Type       |   Optional  |  Description 
@@ -293,14 +296,15 @@ ___
  Type       |  Description 
 ----------- | --------------
  `praxyk.Transaction`  | a `praxyk.Transaction` object, filled with request meta-data.
-
-**Description** - This function allows a user get a `Transaction` object that is already filled with the necessary data to make a request, like a user ID and authorization token. See the `praxyk.Transaction` class below for more details.
 
 ___
 
 
 **Name** - `transactions`
 
+**Description** - This function allows a user get a `Transaction` object that is already filled with the necessary data to make a request, like a user ID and authorization token. See the `praxyk.Transaction` class below for more details.
+
+
 **Arguments**
 
   Name       | Type       |   Optional  |  Description 
@@ -315,8 +319,6 @@ ___
  Type       |  Description 
 ----------- | --------------
  `praxyk.Transaction`  | a `praxyk.Transaction` object, filled with request meta-data.
-
-**Description** - This function allows a user get a `Transaction` object that is already filled with the necessary data to make a request, like a user ID and authorization token. See the `praxyk.Transaction` class below for more details.
 
 ___
 
